@@ -69,6 +69,8 @@ for ROLE in "roles/compute.instanceAdmin.v1" "roles/compute.networkAdmin" "roles
 done
 
 echo "7) Compute Engine VM 생성 (Ubuntu 22.04 LTS, 10GiB pd-balanced, Nginx & /health 구성)"
+# startup-script는 VM 안에서 해석돼야 하므로 일부러 작은따옴표로 묶었다.
+# shellcheck disable=SC2016
 gcloud compute instances create "$INSTANCE_NAME" \
   --zone="$ZONE" \
   --machine-type="$MACHINE_TYPE" \
